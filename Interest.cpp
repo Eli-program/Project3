@@ -11,12 +11,12 @@ int main() {
 	double A; // final amount of money
 
 	cout << "If you deposit $" << Principal << " at an interest rate of " << Rate << "%, compounded " << T << " times per year, you will have: " << endl;
-	
+
 	cout << Rate << "% interest rate" << endl;
 	A = Principal * pow((1 + (Rate / 100) / T), T);
-	cout << Principal << endl;
-	double interest = Rate * T * (Principal / 100);
-	cout << "interest "<< interest << endl;
-	cout << "$" << A << endl;
+	cout << "initial amount: " << Principal << endl;
+	double interest = Rate / 100 * Principal;
+	cout << "interest: " << interest << endl;
+	cout << "Final amount: $" << A << endl;
 
 }
