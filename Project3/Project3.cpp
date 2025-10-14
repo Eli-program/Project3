@@ -1,38 +1,22 @@
-// Project_3.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
-
 #include <iostream>
 #include <cmath>
+
 using namespace std;
 
-int main()
-{
-	double CupsOfSugar = 1.5;
-	double cupsOfButter = 1;
-	double cupsOfFlour = 2.75;
+int main() {
+	double Rate = 4.25; // interest rate
+	double Principal = 1000; // initial amount of money
+	double T = 12; // how many times the interest is compounded per year
 
+	double A; // final amount of money
 
-	int numberOfCookies = 48;
-	int cookiesWanted;
+	cout << "If you deposit $" << Principal << " at an interest rate of " << Rate << "%, compounded " << T << " times per year, you will have: " << endl;
 
-	cout << "How many cookies do you want to make? ";
-	cin >> cookiesWanted;
-
-	if (cookiesWanted >= 48 or cookiesWanted <= 48) {
-		cout << "To make " << cookiesWanted << " cookies, you will need: " << endl;
-		//round up to the nearest 100th decimal so its easier to read
-		CupsOfSugar = ceil((CupsOfSugar / numberOfCookies) * cookiesWanted * 100) / 100;
-
-		cout << CupsOfSugar << " cups of sugar" << endl;
-
-		cupsOfButter = ceil((cupsOfButter / numberOfCookies) * cookiesWanted * 100) / 100;
-
-		cout << cupsOfButter << " cups of butter" << endl;
-
-		cupsOfFlour = ceil((cupsOfFlour / numberOfCookies) * cookiesWanted * 100) / 100;
-
-		cout << cupsOfFlour << " Cups of Flour" << endl;
-
-	}
+	cout << Rate << "% interest rate" << endl;
+	A = Principal * pow((1 + (Rate / 100) / T), T);
+	cout << "initial amount: " << Principal << endl;
+	double interest = Rate / 100 * Principal;
+	cout << "interest: " << interest << endl;
+	cout << "Final amount: $" << A << endl;
 
 }
