@@ -1,38 +1,27 @@
-// Project_3.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
-
 #include <iostream>
 #include <cmath>
+#include <cstdlib>
+#include <ctime>
+
 using namespace std;
 
-int main()
-{
-	double CupsOfSugar = 1.5;
-	double cupsOfButter = 1;
-	double cupsOfFlour = 2.75;
+int main() {
+    srand(time(0)); // Seed the random number generator
 
+    int mathProblem = rand() % 100; // random number between 0 and 99
+    int mathProblem2 = rand() % 100;
+    int userAnswer; // variable to store user answer
+    cout << "Answer this correctly to continue" << endl;
+    cout << "What is " << mathProblem << " + " << mathProblem2 << " ?" << endl;
+    cin >> userAnswer;
+    if (userAnswer != mathProblem + mathProblem2) { // if the answer is incorrect
+        cout << "Answer this correctly to continue" << endl;
+        cout << "What is " << mathProblem << " + " << mathProblem2 << " ?" << endl;
+        cin >> userAnswer;
 
-	int numberOfCookies = 48;
-	int cookiesWanted;
-
-	cout << "How many cookies do you want to make? ";
-	cin >> cookiesWanted;
-
-	if (cookiesWanted >= 48 or cookiesWanted <= 48) {
-		cout << "To make " << cookiesWanted << " cookies, you will need: " << endl;
-		//round up to the nearest 100th decimal so its easier to read
-		CupsOfSugar = ceil((CupsOfSugar / numberOfCookies) * cookiesWanted * 100) / 100;
-
-		cout << CupsOfSugar << " cups of sugar" << endl;
-
-		cupsOfButter = ceil((cupsOfButter / numberOfCookies) * cookiesWanted * 100) / 100;
-
-		cout << cupsOfButter << " cups of butter" << endl;
-
-		cupsOfFlour = ceil((cupsOfFlour / numberOfCookies) * cookiesWanted * 100) / 100;
-
-		cout << cupsOfFlour << " Cups of Flour" << endl;
-
-	}
-
+        if (userAnswer != mathProblem + mathProblem2) {
+            cout << "You have failed to answer the question correctly twice. Exiting program." << endl;
+            return 0;
+        }
+    }
 }
